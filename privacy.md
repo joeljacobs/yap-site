@@ -1,4 +1,4 @@
-# Yap! Reminders — Privacy Policy
+# Yap! Reminders Privacy Policy
 
 *Effective: July 11, 2026*
 

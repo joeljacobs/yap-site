@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yap! Reminders. Alerts that don't give up</title>
+<meta name="description" content="Most reminders try once and give up. Yap! doesn't. It works on the Apple Reminders and Calendar alerts you already have and re-alerts until you act. Pay once, no subscription.">
+<meta property="og:title" content="Yap! Reminders. Alerts that don't give up">
+<meta property="og:description" content="Most reminders try once and give up. Yap! doesn't. Works on your Apple Reminders and Calendar, never breaks Focus. Pay once, no subscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joeljacobs.github.io/yap-site/">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='380 440 1300 1240'%3E%3Cg transform='translate(404,434.55) scale(0.59583)'%3E%3Cg fill='%236057B6'%3E%3Cpath d='M0 1748C250 1610 590 1350 733 1238L760 1300L1060 1388C900 1510 650 1900 529 2048H0Z'/%3E%3C/g%3E%3Cg fill='%237ED6FF'%3E%3Cpath d='M0 1238L226 1114C278 1054 320 964 345 874L224 172L744 646C810 640 878 632 944 634L1168 778L1573 669C1593 770 1590 914 1500 1028C1356 1087 1120 1081 952 1020C985 1184 1082 1318 1298 1354C1268 1398 1222 1432 1168 1448L752 1314L740 1266L0 1773Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Yap! landing page. Built 2026-07-28 from design comp B2 (Nag repo: design/site/comp-b2.html).
+   Brand law: design/brand.md in the Nag repo. Palette fixed; yellow never on light surfaces. */
+*{margin:0;box-sizing:border-box}
+:root{--indigo:#4f46e5;--ink:#16123f;--ink2:#1c1936;--yellow:#ffe554;--sky:#7ed6ff;--coral:#ff8a75}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,system-ui,sans-serif;background:var(--ink2);color:#fff}
+.rnd{font-family:"SF Pro Rounded",ui-rounded,"Arial Rounded MT Bold",-apple-system,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+section{position:relative;overflow:hidden}
+.hl{background:var(--yellow);color:#3b2f00;border-radius:8px;padding:0 12px;display:inline-block;transform:rotate(-1.5deg)}
+.hlc{background:var(--coral);color:#4a1206}
+.hls{background:var(--sky);color:#0d2b3b}
+a.badge{display:inline-block;margin-top:34px;transform:rotate(-1.2deg);transition:transform .15s}
+a.badge:hover{transform:rotate(-1.2deg) scale(1.04)}
+/* nav */
+nav{background:linear-gradient(168deg,#4f46e5 0%,#544be8 100%)}
+nav .wrap{height:80px;display:flex;align-items:center;justify-content:space-between}
+nav .lock{display:flex;align-items:center;gap:10px}
+nav .lock .t{color:#fff;font-weight:800;font-size:26px}
+nav .cta{background:var(--yellow);color:#3b2f00;font-weight:900;font-size:15px;border-radius:999px;padding:10px 20px;transform:rotate(-1deg);text-decoration:none;white-space:nowrap}
+/* hero */
+.hero{background:repeating-radial-gradient(120% 100% at 88% -8%, transparent 0 46px, rgba(22,18,63,.07) 46px 50px),linear-gradient(168deg,#4f46e5 0%,#5b52ec 100%)}
+.hero .wrap{display:flex;gap:40px}
+.hero .copy{flex:1;padding:110px 0 90px;position:relative;z-index:2;min-width:0}
+.hero h1{font-weight:900;font-size:clamp(34px,4vw,54px);line-height:1.14;letter-spacing:-.8px}
+.hero .sub{margin-top:26px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:#e8e6ff;font-weight:600;max-width:560px}
+.hero .devside{flex:1;display:flex;justify-content:center;align-items:flex-end;position:relative;min-width:0}
+.device{width:300px;border-radius:40px 40px 0 0;background:var(--ink);padding:8px 8px 0 8px;height:660px;position:relative;transform:rotate(3deg) translateY(2px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mock{background:#100d24;position:relative;overflow:hidden;width:100%;height:100%;border-radius:33px 33px 0 0}
+.mock .time{font-size:46px;font-weight:300;text-align:center;margin-top:40px}
+.mock .date{text-align:center;font-size:12px;opacity:.8;margin-top:2px}
+.notif{background:rgba(250,250,252,.95);color:#111;border-radius:16px;margin:12px 10px 0 10px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.notif.f1{transform:rotate(-1.2deg)}
+.notif.f2{transform:rotate(1.4deg)}
+.notif .app{display:flex;align-items:center;gap:6px;font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.4px}
+.notif .dot{width:11px;height:11px;border-radius:3px;background:var(--indigo)}
+.notif .t{font-weight:700;font-size:12.5px;margin-top:2px}
+.notif .b{font-size:11px;color:#333;margin-top:1px}
+.woof{position:absolute;z-index:5;background:#fff;color:#3b2f75;font-weight:900;border-radius:14px;padding:6px 13px;font-size:14px}
+.woof:after{content:"";position:absolute;bottom:-7px;left:16px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.arcs{position:absolute;z-index:5;top:100px;right:6%}
+.arcs path{fill:none;stroke:var(--coral);stroke-width:8;stroke-linecap:round}
+/* NO band */
+.noband{background:repeating-radial-gradient(120% 100% at 12% 108%, transparent 0 46px, rgba(126,214,255,.07) 46px 50px),linear-gradient(168deg,#1c1936 0%,#2a2653 100%)}
+.noband .wrap{padding-top:70px;padding-bottom:70px;text-align:center}
+.noband h2{font-weight:900;font-size:clamp(30px,3vw,40px);letter-spacing:-.5px}
+.deal{display:flex;align-items:center;justify-content:center;gap:70px;margin-top:34px;flex-wrap:wrap}
+.rows{position:relative;z-index:2}
+.row{background:rgba(255,255,255,.14);border-radius:20px;font-weight:900;font-size:clamp(18px,2vw,24px);padding:12px 26px;margin-top:13px;text-align:center;white-space:nowrap}
+.row .no{color:var(--yellow);font-size:1.72em;vertical-align:-.12em;margin-right:10px}
+.paidline{margin-top:36px;font-weight:800;font-size:18px;position:relative;z-index:2}
+.ribbon{position:absolute;top:56px;right:-74px;background:var(--yellow);color:#3b2f00;font-weight:900;font-size:17px;transform:rotate(35deg);padding:11px 92px;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap}
+/* features */
+.feats{background:repeating-radial-gradient(120% 100% at 88% 108%, transparent 0 46px, rgba(79,70,229,.05) 46px 50px),linear-gradient(168deg,#f6f5fc 0%,#eceafa 100%)}
+.feats .wrap{display:flex;align-items:stretch;justify-content:center;gap:44px;padding-top:90px;padding-bottom:80px;flex-wrap:wrap}
+.card{width:360px;max-width:100%;background:#fff;border-radius:26px;padding:38px 34px 34px;position:relative;z-index:2;box-shadow:0 14px 40px rgba(28,25,54,.12)}
+.card.c1{transform:rotate(-1.3deg)}
+.card.c2{transform:rotate(1.2deg) translateY(10px)}
+.card.c3{transform:rotate(-1.1deg)}
+.card h3{font-weight:900;font-size:25px;color:#1c1936;line-height:1.22;letter-spacing:-.3px}
+.card p{margin-top:14px;font-size:16px;line-height:1.5;color:#4b4680;font-weight:600}
+.card .tac{position:absolute;top:-26px;right:22px}
+.card .tac path,.card .tac circle,.card .tac line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.zzz{font-weight:900;color:var(--coral);position:absolute;z-index:5}
+/* closing */
+.close{background:repeating-radial-gradient(120% 100% at 12% -8%, transparent 0 46px, rgba(126,214,255,.07) 46px 50px),linear-gradient(168deg,#1c1936 0%,#2a2653 100%)}
+.close .wrap{display:flex;flex-direction:column;align-items:center;padding-top:80px;padding-bottom:30px}
+.close h2{font-weight:900;font-size:clamp(34px,3.5vw,46px);text-align:center;line-height:1.2;letter-spacing:-.6px;position:relative;z-index:2}
+.footer{margin-top:60px;text-align:center;color:#dcd9ff;font-size:14px;font-weight:600;z-index:2}
+.footer a{color:#dcd9ff;text-decoration:none;margin:0 12px}
+.footer a:hover{color:#fff}
+/* responsive */
+@media (max-width:900px){
+  .hero .wrap{flex-direction:column;gap:0}
+  .hero .copy{padding:64px 0 44px;text-align:center}
+  .hero .sub{margin-left:auto;margin-right:auto}
+  .hero .devside{height:430px;overflow:hidden}
+  .device{height:560px}
+  .arcs{right:calc(50% - 210px)}
+  .deal{gap:34px}
+  .ribbon{display:none}
+  .card.c2{transform:rotate(1.2deg)}
+}
+@media (max-width:480px){
+  nav .lock .t{font-size:22px}
+  nav .cta{font-size:13px;padding:8px 14px}
+  .row{white-space:normal}
+  .device{width:260px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><div class="lock"><svg style="width:34px" viewBox="380 440 1300 1240" aria-hidden="true"><g transform="translate(404.00,434.55) scale(0.59583)"><g fill="#7ED6FF"><path d="M0 1748C250 1610 590 1350 733 1238L760 1300L1060 1388C900 1510 650 1900 529 2048H0Z"/><path d="M0 1238L226 1114C278 1054 320 964 345 874L224 172L744 646C810 640 878 632 944 634L1168 778L1573 669C1593 770 1590 914 1500 1028C1356 1087 1120 1081 952 1020C985 1184 1082 1318 1298 1354C1268 1398 1222 1432 1168 1448L752 1314L740 1266L0 1773Z"/></g></g></svg><span class="t rnd">Yap!</span></div><a class="cta rnd" href="https://apps.apple.com/app/id6790022172">Get it on the App Store</a></div></nav>
+
+<section class="hero">
+  <div class="wrap">
+  <div class="copy">
+    <h1 class="rnd">Most reminders try once and give up. <span class="hl">Yap! doesn&rsquo;t</span></h1>
+    <p class="sub rnd">It works on the Apple Reminders and Calendar alerts you already have. Nothing to re-enter. Yap! re-alerts every few minutes until you mark it done or snooze it, and it never breaks Do Not Disturb.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6790022172" aria-label="Download Yap! Reminders on the App Store"><svg width="200" height="60" viewBox="0 0 200 60"><rect x="1" y="1" width="198" height="58" rx="11" fill="#000" stroke="#fff" stroke-width="1.4"/><g transform="translate(20,15) scale(0.058)" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></g><text x="56" y="26" fill="#fff" font-size="11" font-family="-apple-system,system-ui">Download on the</text><text x="56" y="46" fill="#fff" font-size="20" font-weight="600" font-family="-apple-system,system-ui">App Store</text></svg></a>
+  </div>
+  <div class="devside">
+    <svg class="arcs" width="80" height="120" aria-hidden="true"><path d="M16 22 Q 45 60 16 98"/><path d="M38 5 Q 82 60 38 115"/></svg>
+    <div class="device"><div class="mock">
+      <div class="time">9:41</div><div class="date">Tuesday, June 9</div>
+      <div class="notif f1"><div class="app"><span class="dot"></span> YAP!</div><div class="t">Take out the trash</div><div class="b">Yap! · 12m overdue</div></div>
+      <div class="notif f2"><div class="app"><span class="dot"></span> YAP!</div><div class="t">Take out the trash</div><div class="b">Yap! · 7m overdue</div></div>
+      <div class="notif f1"><div class="app"><span class="dot"></span> YAP!</div><div class="t">Take out the trash</div><div class="b">Yap! · 2m overdue</div></div>
+      <div class="woof rnd" style="top:350px;left:30px;transform:rotate(-8deg)">yap!</div>
+      <div class="woof rnd" style="top:380px;left:118px;transform:rotate(5deg) scale(.82)">yap!</div>
+      <svg style="display:block;width:225px;margin:96px auto 0" viewBox="380 440 1300 1240" aria-hidden="true"><g transform="translate(404.00,434.55) scale(0.59583)"><g fill="#6057B6"><path d="M0 1748C250 1610 590 1350 733 1238L760 1300L1060 1388C900 1510 650 1900 529 2048H0Z"/></g><g fill="#7ED6FF"><path d="M0 1238L226 1114C278 1054 320 964 345 874L224 172L744 646C810 640 878 632 944 634L1168 778L1573 669C1593 770 1590 914 1500 1028C1356 1087 1120 1081 952 1020C985 1184 1082 1318 1298 1354C1268 1398 1222 1432 1168 1448L752 1314L740 1266L0 1773Z"/></g><g fill="#6057B6"><path d="M224 172L328 260C408 432 452 624 464 760C472 864 458 950 422 990C398 1016 364 974 342 924C318 867 312 790 306 700Z"/><path d="M1423 707L1576 664C1586 716 1588 765 1580 808C1518 832 1448 795 1428 754C1421 740 1421 722 1423 707Z"/></g></g></svg>
+    </div></div>
+  </div>
+  </div>
+</section>
+
+<section class="noband">
+  <div class="ribbon rnd">ONLY PAY ONCE!</div>
+  <div class="wrap">
+  <h2 class="rnd">Here&rsquo;s the <span class="hl">deal</span>:</h2>
+  <div class="deal">
+    <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-6 100 100)"><circle cx="100" cy="100" r="82" fill="rgba(255,138,117,.08)"/><circle cx="100" cy="100" r="82" fill="none" stroke="#ff8a75" stroke-width="15"/><line x1="44" y1="158" x2="156" y2="42" stroke="#ff8a75" stroke-width="15" stroke-linecap="round"/></g></svg>
+    <div class="rows rnd">
+      <div class="row" style="transform:rotate(-1.2deg)"><span class="no">NO </span>ADS</div>
+      <div class="row" style="transform:rotate(1deg)"><span class="no">NO </span>SUBSCRIPTIONS</div>
+      <div class="row" style="transform:rotate(-0.8deg)"><span class="no">NO </span>IN-APP PURCHASES</div>
+      <div class="row" style="transform:rotate(1.3deg)"><span class="no">NO </span>TRACKING</div>
+    </div>
+  </div>
+  <div class="paidline rnd">Pay once. Nothing renews. Nothing recurs.</div>
+  </div>
+</section>
+
+<section class="feats">
+  <div class="wrap">
+  <div class="card c1 rnd">
+    <svg class="tac" width="64" height="64" aria-hidden="true"><circle cx="32" cy="34" r="24" stroke="#7ed6ff" stroke-width="6"/><path d="M20 35l8 8.5 15.5-18" stroke="#7ed6ff" stroke-width="6"/></svg>
+    <h3>Your <span class="hls hl" style="padding:0 8px">Apple Reminders</span>, louder</h3>
+    <p>Reminders or Calendar, nothing to re-enter. Yap! yaps about the alerts you already have, and done in Yap! is done in Reminders.</p>
+  </div>
+  <div class="card c2 rnd">
+    <span class="zzz" style="top:-14px;right:64px;font-size:30px;transform:rotate(-12deg)">z</span>
+    <span class="zzz" style="top:-34px;right:40px;font-size:40px;transform:rotate(8deg)">z</span>
+    <span class="zzz" style="top:-58px;right:8px;font-size:52px;transform:rotate(-6deg)">z</span>
+    <h3>Snooze right from the <span class="hlc hl" style="padding:0 8px">notification</span></h3>
+    <p>Your presets, one tap away. Or type &ldquo;45m&rdquo;, &ldquo;2h&rdquo;, &ldquo;half an hour&rdquo;. Yap! speaks human.</p>
+  </div>
+  <div class="card c3 rnd">
+    <svg class="tac" width="64" height="64" style="transform:rotate(6deg)" aria-hidden="true"><path d="M32 8c-8.2 0-13.3 6.2-13.3 14.4v10.3L13.5 41h37l-5.2-8.3V22.4C45.3 14.2 40.2 8 32 8z" stroke="#ff8a75" stroke-width="4.6"/><path d="M27 45.5c.8 3.3 2.8 4.9 5 4.9s4.2-1.6 5-4.9" stroke="#ff8a75" stroke-width="4.6"/><line x1="9" y1="7" x2="55" y2="55" stroke="#ff8a75" stroke-width="5"/></svg>
+    <h3><span class="hlc hl" style="padding:0 8px">Quiet</span> during Focus</h3>
+    <p>Yap! never breaks Do Not Disturb. Waiting yaps hold on your Lock Screen till Focus lifts.</p>
+  </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+  <svg style="display:block;width:min(250px,60vw);margin-bottom:10px;position:relative;z-index:2" viewBox="380 340 1300 1340" aria-hidden="true"><g transform="translate(404.00,434.55) scale(0.59583)"><g fill="#FFE554"><path d="M1513 132H2002Q2016 132 2013 151L1774 1048Q1769 1064 1758 1064Q1745 1064 1740 1048L1503 153Q1499 135 1513 132Z"/><ellipse cx="1763" cy="1253" rx="81" ry="107"/></g><g fill="#6057B6"><path d="M0 1748C250 1610 590 1350 733 1238L760 1300L1060 1388C900 1510 650 1900 529 2048H0Z"/></g><g fill="#7ED6FF"><path d="M0 1238L226 1114C278 1054 320 964 345 874L224 172L744 646C810 640 878 632 944 634L1168 778L1573 669C1593 770 1590 914 1500 1028C1356 1087 1120 1081 952 1020C985 1184 1082 1318 1298 1354C1268 1398 1222 1432 1168 1448L752 1314L740 1266L0 1773Z"/></g><g fill="#6057B6"><path d="M224 172L328 260C408 432 452 624 464 760C472 864 458 950 422 990C398 1016 364 974 342 924C318 867 312 790 306 700Z"/><path d="M1423 707L1576 664C1586 716 1588 765 1580 808C1518 832 1448 795 1428 754C1421 740 1421 722 1423 707Z"/></g></g></svg>
+  <h2 class="rnd">Won&rsquo;t shut up<br><span class="hl">That&rsquo;s the point!</span></h2>
+  <a class="badge" href="https://apps.apple.com/app/id6790022172" aria-label="Download Yap! Reminders on the App Store"><svg width="200" height="60" viewBox="0 0 200 60"><rect x="1" y="1" width="198" height="58" rx="11" fill="#000" stroke="#fff" stroke-width="1.4"/><g transform="translate(20,15) scale(0.058)" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></g><text x="56" y="26" fill="#fff" font-size="11" font-family="-apple-system,system-ui">Download on the</text><text x="56" y="46" fill="#fff" font-size="20" font-weight="600" font-family="-apple-system,system-ui">App Store</text></svg></a>
+  <div class="footer rnd"><a href="https://github.com/joeljacobs/yap-site/issues">Support</a>·<a href="privacy">Privacy</a>·<span style="margin-left:12px">© 2026 Joel Jacobs</span></div>
+  </div>
+</section>
+
+</body></html>
